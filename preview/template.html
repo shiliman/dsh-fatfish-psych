@@ -36,38 +36,61 @@ head.appendChild(el('h3', 'ffp-title', '肥鱼精神科'));
 head.appendChild(el('span', 'ffp-sub', 'v' + d.version));
 root.appendChild(head);
 
-root.appendChild(el('div', 'ffp-note', '稀有状态，每周最多掷一次：' + d.chanceRule + '。只改语气，不改规则。'));
+root.appendChild(el('div', 'ffp-note', '长期累积才致病：连续达到天数、而且没有好转，才进入。只改语气，不改规则。'));
 
 if (d.active) {
   var box = el('div', 'ffp-box is-on');
   box.appendChild(el('div', 'ffp-state', d.active.label));
   box.appendChild(el('div', 'ffp-hint', d.active.hint || ''));
   box.appendChild(row('剩余', '约 ' + d.active.daysLeft + ' 天'));
-  box.appendChild(row('来源', d.active.source === 'owner' ? '主人强制' : '自动触发'));
+  box.appendChild(row('来源', d.active.source === 'owner' ? '主人强制' : '累积触发'));
   root.appendChild(box);
 } else {
   var b2 = el('div', 'ffp-box');
   b2.appendChild(el('div', 'ffp-hint', '当前没有触发。'));
-  b2.appendChild(row('资格（最近 7 天达标的负性日）', d.eligible.days + '/' + d.eligible.needDays + ' 天'));
-  var bar = el('div', 'ffp-bar');
-  var fill = el('i');
-  fill.style.width = Math.min(100, Math.round((d.eligible.days / d.eligible.needDays) * 100)) + '%';
-  bar.appendChild(fill);
-  b2.appendChild(bar);
-  b2.appendChild(row('负荷 / 敏化（门槛 ' + d.thresholds.load + ' / ' + d.thresholds.sensitization + '）', Math.round(d.eligible.load) + ' / ' + Math.round(d.eligible.sensitization)));
-  b2.appendChild(row('本周命中率', pct(d.chance.p) + (d.chance.weeks ? '（连续 ' + d.chance.weeks + ' 周）' : '')));
-  b2.appendChild(row('本周已掷', d.rolled.week ? d.rolled.week + ' · ' + (d.rolled.hit ? '命中' : '未中') + ' · ' + pct(d.rolled.p) : '还没'));
-  b2.appendChild(row('冷却（全局 / 同档）', (d.cooldown.global || 0) + ' 天 / 21 天'));
+  b2.appendChild(el('div', 'ffp-hint', '条件：连续 N 天满足负荷/情绪/保护门槛，中途负荷明显下降就清零。'));
   root.appendChild(b2);
 }
 
-root.appendChild(el('div', 'ffp-h2', '四档（点击 = 主人强制进入，绕过概率与冷却）'));
+var pb = el('div', 'ffp-box');
+pb.appendChild(el('div', 'ffp-h2', '当前身体状态（来源：' + (d.probe.source === 'mood' ? '心情插件' : d.probe.source === 'endocrine' ? '内分泌插件' : '无连接') + '）'));
+pb.appendChild(row('累积负荷', d.probe.load + ' / 100'));
+pb.appendChild(row('保护值', d.probe.protect + ' / 100'));
+pb.appendChild(row('敏化', d.probe.sensitization + ' / 100'));
+pb.appendChild(row('负性占比', d.probe.negShare == null ? '—（心情插件才提供）' : Math.round(d.probe.negShare * 100) + '%'));
+root.appendChild(pb);
+
+root.appendChild(el('div', 'ffp-h2', '六档（点击展开介绍与做法）'));
 var list = el('div', 'ffp-list');
-d.states.forEach(function (x) {
-  var item = el('button', 'ffp-item' + (d.active && d.active.id === x.id ? ' is-on' : ''));
-  item.type = 'button';
-  item.appendChild(el('b', null, x.label));
-  item.appendChild(el('small', null, '持续约 ' + x.days + ' 天 · ' + x.hint));
+d.progress.forEach(function (x) {
+  var on = d.active && d.active.id === x.id;
+  var open = x.id === d.openId;
+  var item = el('div', 'ffp-item' + (on ? ' is-on' : '') + (open ? ' is-open' : ''));
+  var top = el('div', 'ffp-row');
+  var nm = el('b', null, x.label);
+  var cnt = el('span', null, x.have + '/' + x.need + ' 天' + (x.cooldownDays ? ' · 冷却 ' + x.cooldownDays : ''));
+  top.appendChild(nm); top.appendChild(cnt);
+  item.appendChild(top);
+  var bar = el('div', 'ffp-bar');
+  var fill = el('i');
+  fill.style.width = Math.min(100, Math.round((x.have / x.need) * 100)) + '%';
+  bar.appendChild(fill);
+  item.appendChild(bar);
+  var meta = el('div', 'ffp-row');
+  meta.appendChild(el('small', null, x.anchor || ''));
+  var fb = el('button', 'ffp-force', '强制');
+  fb.type = 'button';
+  meta.appendChild(fb);
+  item.appendChild(meta);
+  if (open) {
+    var intro = el('div', 'ffp-intro');
+    intro.appendChild(el('div', null, x.intro || ''));
+    intro.appendChild(el('div', 'ffp-care-h', '可以做'));
+    var ul = el('ul', 'ffp-care');
+    (x.care || []).forEach(function (c) { ul.appendChild(el('li', null, c)); });
+    intro.appendChild(ul);
+    item.appendChild(intro);
+  }
   list.appendChild(item);
 });
 root.appendChild(list);
@@ -75,9 +98,10 @@ root.appendChild(list);
 var btns = el('div');
 btns.style.display = 'flex';
 btns.style.gap = '6px';
-var b1 = el('button', 'ffp-btn', '掷一次');
+btns.style.flexWrap = 'wrap';
+var b1 = el('button', 'ffp-btn', '结算一次');
 b1.type = 'button';
-b1.disabled = Boolean(d.active) || !d.eligible.ok;
+b1.disabled = Boolean(d.active) || !d.probe.source || d.probe.source === 'none';
 var b2b = el('button', 'ffp-btn', '结束状态');
 b2b.type = 'button';
 b2b.disabled = !d.active;
@@ -95,6 +119,7 @@ var pre = el('pre', null, d.preview || '（无状态时不注入）');
 prev.appendChild(pre);
 root.appendChild(prev);
 
+root.appendChild(el('div', 'ffp-note', '冷却：全局 ' + (d.cooldown.global || 0) + ' 天，同档 21 天。'));
 root.appendChild(el('div', 'ffp-note', '状态只影响语气与风格；拒绝、权限、不可逆动作的判定不读取它。'));
 </script>
 </body>

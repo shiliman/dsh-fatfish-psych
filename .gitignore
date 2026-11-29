@@ -1,0 +1,12 @@
+node_modules/
+video/card-*.html
+video/card-*.png
+video/seg-*.mp3
+video/seg-*.txt
+video/list.txt
+video/out.mp4
+video/sheet.png
+video/v/
+preview/*.html
+plugin/test/.tmp-profile/
+video/*.mp4

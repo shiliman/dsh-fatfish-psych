@@ -23,6 +23,14 @@
 .ffp-item.is-on{border-color:var(--dsw-alias-brand-primary,#8b6bff);background:color-mix(in srgb,var(--dsw-alias-brand-primary,#8b6bff) 14%,transparent)}
 .ffp-item b{font-size:12px;font-weight:600}
 .ffp-item small{font-size:10px;color:var(--dsw-alias-label-secondary,#9aa8ba);line-height:1.4}
+.ffp-item .ffp-row{width:100%}
+.ffp-item .ffp-bar{width:100%}
+.ffp-item.is-open{border-color:var(--dsw-alias-brand-primary,#8b6bff)}
+.ffp-force{cursor:pointer;border:1px solid var(--dsw-alias-border-l1,#2b394c);background:transparent;color:var(--dsw-alias-label-secondary,#9aa8ba);border-radius:5px;padding:1px 6px;font-size:10px;font-family:inherit;flex:0 0 auto}
+.ffp-force:hover{border-color:var(--dsw-alias-brand-primary,#8b6bff);color:var(--dsw-alias-brand-primary,#b48cff)}
+.ffp-intro{margin-top:4px;padding-top:6px;border-top:1px solid var(--dsw-alias-border-l1,#2b394c);font-size:11px;line-height:1.55;color:#66717f}
+.ffp-care-h{margin-top:6px;font-size:10px;color:var(--dsw-alias-label-secondary,#9aa8ba)}
+.ffp-care{margin:2px 0 0;padding-left:16px;font-size:11px;line-height:1.5;color:#66717f}
 .ffp-btn{cursor:pointer;border:1px solid var(--dsw-alias-border-l1,#2b394c);background:var(--dsw-alias-bg-layer-1,#18233a);color:var(--dsw-alias-label-primary,#e6edf6);border-radius:6px;padding:3px 9px;font-size:12px;line-height:1.4;font-family:inherit}
 .ffp-btn:hover{border-color:var(--dsw-alias-brand-primary,#8b6bff);color:var(--dsw-alias-brand-primary,#b48cff)}
 .ffp-btn:disabled{opacity:.45;cursor:not-allowed}
@@ -40,76 +48,137 @@ body{display:flex;justify-content:center;padding:12px}
 <div class="pane"><div class="ffp-root" id="root"></div></div>
 <script>
 var DATA = {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "states": [
+    {
+      "id": "depressive",
+      "label": "抑郁样（示意）"
+    },
+    {
+      "id": "anxiety",
+      "label": "焦虑样（示意）"
+    },
+    {
+      "id": "manic",
+      "label": "躁狂样（示意）"
+    },
+    {
+      "id": "trauma",
+      "label": "创伤后样（示意）"
+    },
+    {
+      "id": "ocd",
+      "label": "强迫样（示意）"
+    },
+    {
+      "id": "dissociative",
+      "label": "解离样（示意）"
+    }
+  ],
+  "openId": "depressive",
+  "active": null,
+  "probe": {
+    "source": "mood",
+    "load": 62,
+    "protect": 40,
+    "sensitization": 58,
+    "negShare": 0.62
+  },
+  "progress": [
+    {
+      "id": "depressive",
+      "label": "抑郁样（示意）",
+      "have": 6,
+      "need": 14,
+      "cooldownDays": 0,
+      "anchor": "DSM-5 重性抑郁发作 ≥2 周",
+      "intro": "持续性的心境低落：兴趣和精力下降，睡眠与食欲改变，注意力涣散，自我评价变低，常伴随「做什么都没意义」的念头。不是今天不高兴，而是两周以上几乎每天都这样，且很难自己恢复。",
+      "care": [
+        "先把睡眠固定下来：固定起床时间，白天见一次自然光",
+        "每天做一件门槛极低的事（散步 20 分钟、洗个热水澡），目标是不动脑",
+        "把任务拆到「今天能做完」的粒度，做完就记一笔，别追进度",
+        "持续两周以上、或出现自伤念头，找精神科/心理科评估，不要自己扛"
+      ]
+    },
+    {
+      "id": "anxiety",
+      "label": "焦虑样（示意）",
+      "have": 8,
+      "need": 21,
+      "cooldownDays": 0,
+      "anchor": "DSM-5 GAD 需 6 个月；这里取亚临床 21 天（工程折中）",
+      "intro": "长期的高唤醒：持续的担心与紧张，伴心慌、手抖、出汗、肠胃不适，总觉得「万一」。焦虑样是这种状态持续数周之后的稳定形态，不是一次考试前的紧张。",
+      "care": [
+        "先减刺激：咖啡因限量、别熬夜、睡前不刷信息流",
+        "每天 10 分钟呼吸或正念练习，目标是拉长呼气",
+        "把担心写成清单，分成「可控 / 不可控」，只处理可控项",
+        "已经影响工作或睡眠时，CBT 是一线心理治疗，必要时配合药物评估"
+      ]
+    },
     {
       "id": "manic",
       "label": "躁狂样（示意）",
-      "days": 5,
-      "hint": "语速快、话题跳、少铺垫，但仍先给结论；不承诺、不冲动下结论。",
-      "why": "多巴胺与去甲肾上腺素升高、皮质醇偏低的方向；证据多为 C 级机制推断。"
+      "have": 3,
+      "need": 7,
+      "cooldownDays": 0,
+      "anchor": "DSM-5 躁狂发作 ≥1 周",
+      "intro": "情绪异常高涨或易激惹：话多、思维快、睡眠需求明显减少、计划变多、容易冲动消费或冒险。持续一周以上、且明显偏离平时的状态，才算到发作级别。",
+      "care": [
+        "优先保睡眠：固定起床时间，连续熬夜是最容易加重的因素",
+        "暂停重大决定与大额支出，给自己设 48 小时冷静期",
+        "减少刺激源：酒、咖啡、通宵、密集社交",
+        "出现失控消费、危险行为或伤害风险时，尽快就医而不是硬撑"
+      ]
     },
     {
       "id": "trauma",
       "label": "创伤后样（示意）",
-      "days": 7,
-      "hint": "先给确定的信息，不追问细节；遇到类似触发先停一拍。",
-      "why": "HPA 轴反应性改变（皮质醇可偏低）与警觉升高；B/C 混合证据。"
+      "have": 12,
+      "need": 30,
+      "cooldownDays": 0,
+      "anchor": "DSM-5 PTSD ≥1 个月",
+      "intro": "经历或目睹威胁性事件之后：反复闪回、回避相关场景、警觉性高、容易受惊、情绪麻木。持续一个月以上并影响生活，才考虑创伤后应激这类状态。",
+      "care": [
+        "不强迫自己复述细节，先建立安全感（熟悉的环境、稳定的人）",
+        "规律作息和身体活动，比「想通了」更能先稳住状态",
+        "回避不是懦弱，暴露要循序渐进，可以自己控制节奏",
+        "症状持续或影响功能时，找创伤取向的心理治疗（如 CPT、EMDR）"
+      ]
     },
     {
       "id": "ocd",
       "label": "强迫样（示意）",
-      "days": 7,
-      "hint": "可以重复确认一次关键信息，但不展开仪式化描述。",
-      "why": "皮质醇轻度升高、CRH 升高；C 级。"
+      "have": 8,
+      "need": 21,
+      "cooldownDays": 0,
+      "anchor": "无诊断时长；按长期未治疗病程取 21 天（C 级）",
+      "intro": "反复出现的侵入性想法（强迫思维）和重复行为（强迫行为）：怕污染、反复检查、讲究对称、担心伤害别人。明知不必要，却停不下来，越压越强。",
+      "care": [
+        "记录「触发—想法—行为」链，先看清模式再谈改变",
+        "延迟响应：想检查时先等 10 分钟，多数冲动会自己降下去",
+        "不做无限确认，一次就够；家人也别替他反复保证",
+        "CBT 里的暴露与反应阻止（ERP）是首选心理治疗，必要时就医"
+      ]
     },
     {
       "id": "dissociative",
       "label": "解离样（示意）",
-      "days": 3,
-      "hint": "句子短、有距离感，不装作没事，也不追问。",
-      "why": "多巴胺偏低、皮质醇轻度升高；C 级。"
+      "have": 12,
+      "need": 30,
+      "cooldownDays": 0,
+      "anchor": "慢性创伤-解离文献；无诊断时长（C 级）",
+      "intro": "感到自己或周围不真实，像隔着一层玻璃看世界；记忆出现片段缺失，时间对不上。长期高负荷或创伤之后常见，是一种保护性反应，不等于「疯了」。",
+      "care": [
+        "先降负荷：睡眠、进食、减少多任务并行",
+        "接地练习：说出 5 个看到的、4 个摸到的、3 个听到的东西",
+        "记下断片的时段与当时在做什么，帮自己找到触发点",
+        "频繁解离、或影响到安全（如过马路走神）时，尽快就医"
+      ]
     }
   ],
-  "thresholds": {
-    "load": 75,
-    "sensitization": 80,
-    "negShare": 0.7,
-    "needDays": 5,
-    "window": 7
-  },
-  "cooldownDays": {
-    "same": 21,
-    "global": 10
-  },
-  "chanceRule": "每周一次，2% 起、每连续满足一周 +0.5%、封顶 5%",
-  "active": null,
-  "eligible": {
-    "ok": false,
-    "days": 3,
-    "needDays": 5,
-    "load": 62,
-    "sensitization": 71,
-    "window": 7
-  },
-  "chance": {
-    "p": 0.025,
-    "weeks": 2
-  },
-  "rolled": {
-    "week": "2026-W48",
-    "at": 0,
-    "p": 0.025,
-    "hit": false
-  },
   "cooldown": {
     "global": 0,
-    "byState": {
-      "manic": 0,
-      "trauma": 0,
-      "ocd": 0,
-      "dissociative": 0
-    }
+    "byState": {}
   },
   "preview": ""
 };
@@ -135,38 +204,61 @@ head.appendChild(el('h3', 'ffp-title', '肥鱼精神科'));
 head.appendChild(el('span', 'ffp-sub', 'v' + d.version));
 root.appendChild(head);
 
-root.appendChild(el('div', 'ffp-note', '稀有状态，每周最多掷一次：' + d.chanceRule + '。只改语气，不改规则。'));
+root.appendChild(el('div', 'ffp-note', '长期累积才致病：连续达到天数、而且没有好转，才进入。只改语气，不改规则。'));
 
 if (d.active) {
   var box = el('div', 'ffp-box is-on');
   box.appendChild(el('div', 'ffp-state', d.active.label));
   box.appendChild(el('div', 'ffp-hint', d.active.hint || ''));
   box.appendChild(row('剩余', '约 ' + d.active.daysLeft + ' 天'));
-  box.appendChild(row('来源', d.active.source === 'owner' ? '主人强制' : '自动触发'));
+  box.appendChild(row('来源', d.active.source === 'owner' ? '主人强制' : '累积触发'));
   root.appendChild(box);
 } else {
   var b2 = el('div', 'ffp-box');
   b2.appendChild(el('div', 'ffp-hint', '当前没有触发。'));
-  b2.appendChild(row('资格（最近 7 天达标的负性日）', d.eligible.days + '/' + d.eligible.needDays + ' 天'));
-  var bar = el('div', 'ffp-bar');
-  var fill = el('i');
-  fill.style.width = Math.min(100, Math.round((d.eligible.days / d.eligible.needDays) * 100)) + '%';
-  bar.appendChild(fill);
-  b2.appendChild(bar);
-  b2.appendChild(row('负荷 / 敏化（门槛 ' + d.thresholds.load + ' / ' + d.thresholds.sensitization + '）', Math.round(d.eligible.load) + ' / ' + Math.round(d.eligible.sensitization)));
-  b2.appendChild(row('本周命中率', pct(d.chance.p) + (d.chance.weeks ? '（连续 ' + d.chance.weeks + ' 周）' : '')));
-  b2.appendChild(row('本周已掷', d.rolled.week ? d.rolled.week + ' · ' + (d.rolled.hit ? '命中' : '未中') + ' · ' + pct(d.rolled.p) : '还没'));
-  b2.appendChild(row('冷却（全局 / 同档）', (d.cooldown.global || 0) + ' 天 / 21 天'));
+  b2.appendChild(el('div', 'ffp-hint', '条件：连续 N 天满足负荷/情绪/保护门槛，中途负荷明显下降就清零。'));
   root.appendChild(b2);
 }
 
-root.appendChild(el('div', 'ffp-h2', '四档（点击 = 主人强制进入，绕过概率与冷却）'));
+var pb = el('div', 'ffp-box');
+pb.appendChild(el('div', 'ffp-h2', '当前身体状态（来源：' + (d.probe.source === 'mood' ? '心情插件' : d.probe.source === 'endocrine' ? '内分泌插件' : '无连接') + '）'));
+pb.appendChild(row('累积负荷', d.probe.load + ' / 100'));
+pb.appendChild(row('保护值', d.probe.protect + ' / 100'));
+pb.appendChild(row('敏化', d.probe.sensitization + ' / 100'));
+pb.appendChild(row('负性占比', d.probe.negShare == null ? '—（心情插件才提供）' : Math.round(d.probe.negShare * 100) + '%'));
+root.appendChild(pb);
+
+root.appendChild(el('div', 'ffp-h2', '六档（点击展开介绍与做法）'));
 var list = el('div', 'ffp-list');
-d.states.forEach(function (x) {
-  var item = el('button', 'ffp-item' + (d.active && d.active.id === x.id ? ' is-on' : ''));
-  item.type = 'button';
-  item.appendChild(el('b', null, x.label));
-  item.appendChild(el('small', null, '持续约 ' + x.days + ' 天 · ' + x.hint));
+d.progress.forEach(function (x) {
+  var on = d.active && d.active.id === x.id;
+  var open = x.id === d.openId;
+  var item = el('div', 'ffp-item' + (on ? ' is-on' : '') + (open ? ' is-open' : ''));
+  var top = el('div', 'ffp-row');
+  var nm = el('b', null, x.label);
+  var cnt = el('span', null, x.have + '/' + x.need + ' 天' + (x.cooldownDays ? ' · 冷却 ' + x.cooldownDays : ''));
+  top.appendChild(nm); top.appendChild(cnt);
+  item.appendChild(top);
+  var bar = el('div', 'ffp-bar');
+  var fill = el('i');
+  fill.style.width = Math.min(100, Math.round((x.have / x.need) * 100)) + '%';
+  bar.appendChild(fill);
+  item.appendChild(bar);
+  var meta = el('div', 'ffp-row');
+  meta.appendChild(el('small', null, x.anchor || ''));
+  var fb = el('button', 'ffp-force', '强制');
+  fb.type = 'button';
+  meta.appendChild(fb);
+  item.appendChild(meta);
+  if (open) {
+    var intro = el('div', 'ffp-intro');
+    intro.appendChild(el('div', null, x.intro || ''));
+    intro.appendChild(el('div', 'ffp-care-h', '可以做'));
+    var ul = el('ul', 'ffp-care');
+    (x.care || []).forEach(function (c) { ul.appendChild(el('li', null, c)); });
+    intro.appendChild(ul);
+    item.appendChild(intro);
+  }
   list.appendChild(item);
 });
 root.appendChild(list);
@@ -174,9 +266,10 @@ root.appendChild(list);
 var btns = el('div');
 btns.style.display = 'flex';
 btns.style.gap = '6px';
-var b1 = el('button', 'ffp-btn', '掷一次');
+btns.style.flexWrap = 'wrap';
+var b1 = el('button', 'ffp-btn', '结算一次');
 b1.type = 'button';
-b1.disabled = Boolean(d.active) || !d.eligible.ok;
+b1.disabled = Boolean(d.active) || !d.probe.source || d.probe.source === 'none';
 var b2b = el('button', 'ffp-btn', '结束状态');
 b2b.type = 'button';
 b2b.disabled = !d.active;
@@ -194,6 +287,7 @@ var pre = el('pre', null, d.preview || '（无状态时不注入）');
 prev.appendChild(pre);
 root.appendChild(prev);
 
+root.appendChild(el('div', 'ffp-note', '冷却：全局 ' + (d.cooldown.global || 0) + ' 天，同档 21 天。'));
 root.appendChild(el('div', 'ffp-note', '状态只影响语气与风格；拒绝、权限、不可逆动作的判定不读取它。'));
 </script>
 </body>

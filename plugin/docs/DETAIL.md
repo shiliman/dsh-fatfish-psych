@@ -1,113 +1,87 @@
-# DETAIL · dsh-fatfish-psych
+# dsh-fatfish-psych 细节
 
-稀有精神状态 DLC。它**不实现**心情与激素，只决定「什么时候进入某一档、持续多久、多久不能再来」，然后把状态推给 `dsh-fatfish-endocrine`。
+> 0.2.0 · 长期负面情绪累积后的「状态提示」
+> **不是**稀有事件抽奖，**不是**诊断工具，**不是**独立意识。
 
-## 1. 数据流
+## 1. 它到底做什么
 
-```
-fatfish-mood（心情/负荷/负性占比）
-      │  getView()  → { load, protect, sensitization, negShare, mental }
-      ▼
-fatfish-psych（本包）
-      │  每周掷一次骰 → 命中则选一档 → setMental({state, rare:true, ...})
-      ▼
-fatfish-endocrine（激素与语气）
-      │  MENTAL_STATES[state] 的激素偏移 → renderStateText 第 6 段
-      ▼
-模型看到的：状态名 + 一句行为提示 + 边界句（不写激素数值）
-```
+肥鱼在**长时间处于负面情绪、而且没有好转**的情况下，会进入一种持续数天到两周的「状态」。本插件负责三件事：
 
-三块各管一段：心情管「现在什么感觉」，内分泌管「身体怎么表现」，本包管「稀有状态何时发生」。改概率不碰激素，改激素不碰概率。
+1. **记账**：每天采一次身体状态（负荷 / 保护 / 敏化 / 各情绪占比），存进本地文件。
+2. **判定**：连续 N 天满足某档条件（含「没有好转」这一条），就进入该档。
+3. **提示**：进入后向 `fatfish-endocrine` 推一个**示意**状态，让语气与说法方式跟着变；只改语气，不改规则。
 
-## 2. 概率模型
+激素偏移本身在 `fatfish-endocrine` 的 `MENTAL_STATES` 里，本插件只管「什么时候、持续多久、冷却多久」。
 
-```
-chance(weeks) = min(0.05, 0.02 + 0.005 × weeks)     // weeks = 连续满足资格的周数
-```
+## 2. 六档与条件
 
-| 项 | 值 | 说明 |
-|---|---|---|
-| 资格：最近 7 天中负性占比 ≥0.7 的天数 | ≥ 5 | `THRESHOLDS.needDays` |
-| 负荷门槛 | ≥ 75 | `THRESHOLDS.load` |
-| 敏化门槛 | ≥ 80 | `THRESHOLDS.sensitization` |
-| 掷骰频率 | 每周最多 1 次 | 只在 ISO 周编号变化时掷 |
-| 命中率 | 2% → 5% | 每连续满足一周 +0.5% |
-| 冷却：同档 / 全局 | 21 天 / 10 天 | `COOLDOWN_DAYS` |
+| 档 | 连续需要 | 持续 | 负荷门槛 | 保护上限 | 诱因情绪（占比） | 额外 |
+|---|---|---|---|---|---|---|
+| 抑郁样 depressive | 14 天 | 14 天 | ≥55 | ≤40 | sad / lonely / guilty / ashamed ≥0.6 | — |
+| 焦虑样 anxiety | 21 天 | 7 天 | ≥60 | ≤40 | anxious / overwhelmed / frustrated ≥0.60 | — |
+| 躁狂样 manic | 7 天 | 5 天 | ≥45 | ≤50 | excited / eager / proud ≥0.5 | — |
+| 创伤后样 trauma | 30 天 | 7 天 | ≥50 | ≤40 | afraid / overwhelmed / ashamed ≥0.4 | 窗口内峰值 ≥80 |
+| 强迫样 ocd | 21 天 | 7 天 | ≥55 | ≤40 | anxious / frustrated ≥0.55 | — |
+| 解离样 dissociative | 30 天 | 3 天 | ≥65 | ≤30 | 负性四类 ≥0.6 | 敏化 ≥60 |
 
-为什么这么低：连做 4 周才 8%–18% 的命中率，触发后 10 天内绝无第二次、21 天内同一档不重复。它要的是「偶尔一次意外」，不是「每两周就犯病」。
+**时间锚点**：抑郁 ≥2 周、躁狂 ≥1 周、PTSD ≥1 个月取 DSM-5 的门槛；GAD 临床上要 6 个月，这里取 21 天是工程折中（C 级）；强迫与解离没有明确天数门槛，按「长期未治疗病程」取 21 / 30 天（C 级）。
 
-未命中不重置周计数——连续满足的周数继续累积，命中率随之小幅上升，封顶 5%。
+**「没有好转」怎么算**：负荷比前一日下降 ≥8 点，就算那天是缓解日，连续计数从那天断开；保护值高于该档上限时也不计。
 
-## 3. 状态机
+## 3. 数据流
 
 ```
-idle ──(每周掷骰命中)──► active(档, endsAt = now + days)
-  ▲                              │
-  │                              ├─(到期)──► idle，记 cooldownGlobal / cooldownByState
-  └──(主人 clear)────────────────┘
+每 60 秒 tick()
+  ├─ probe()  → 优先 fatfishMood.getView()（有 negShare）
+  │              退化用 fatfishEndocrine.getState().mental
+  └─ model.sample(now, patch)   ← 当天累计到 m.days[dayKey]
+        └─ 跨日时 settle()
+              ├─ 逐档算 streak（从今天往回数连续达标天）
+              ├─ 命中 → activate(state, 'time')
+              └─ 推 setMental({state, rare:true, load, protect, sensitization})
 ```
 
-- `activate(id, source)`：设置 `state`、`endsAt`、`source`（`auto` / `owner`），写 `lastFiredAt`。
-- `tick()`：`active` 且 `now >= endsAt` 时结束，写两处冷却；同一 tick 里若周编号变了且非 active，掷一次。
-- `force(id)`：绕过概率与冷却，`source: 'owner'`；冷却仍然从结束时刻起算。
-- `clear()`：立即结束，`state → 'none'`，冷却照记。
-- 冷却判定：`now - lastFiredAt < 10 天` 全局禁；`now - cooldownByState[id] < 21 天` 该档禁。
+- 状态存 `DSH_PROFILE_DIR\fatfish-psych.json`，最多保留 60 天。
+- 进入后到了 `until` 自动结束；结束后同档冷却 21 天、全局冷却 10 天。
+- 稀有保护在 `fatfish-endocrine` 侧：稀有档在生效期间，日常三档不会把它顶掉，只同步负荷数值。
 
-## 4. 与其它插件的接口
+## 4. 接口
 
-| 方向 | 接口 | 说明 |
-|---|---|---|
-| 读 | `ctx.get('fatfishMood').getView()` | 优先；含 `negShare`（60 分钟滑动窗口） |
-| 读（退化） | `ctx.get('fatfishEndocrine').getState().mental` | 没有 mood 时用；无 `negShare` → 资格永不满足 |
-| 写 | `ctx.get('fatfishEndocrine').setMental({state, rare, load, protect, sensitization})` | 推状态与三个数值 |
-| 对外 | `ctx.provide('fatfishPsych', api)` | `status/roll/force/clear/list/settings` |
+路由 `GET/POST /fatfish-psych`：
 
-`fatfish-endocrine` 侧有**稀有保护**：当前是稀有状态时，普通的 `setMental('depressive'|'anxiety'|...)` 不会覆盖它，只同步数值并返回 `{ok:true, kept:'rare'}`；只有 `state:'none'`（结束）或另一档稀有状态能改写。
+| body | 作用 |
+|---|---|
+| `{action:'settle'}` | 采一次样并判定（手动结算） |
+| `{action:'force', state:'manic'}` | 主人强制进入（绕过条件与冷却） |
+| `{action:'clear'}` | 结束当前状态 |
+| `{action:'settings', injectPrompt:true}` | 开关提示词注入 |
 
-## 5. 路由与工具
+工具 `fatfish_psych`：`status` / `settle` / `force` / `clear` / `list`。
 
-| 路由 | 方法 | body | 作用 |
-|---|---|---|---|
-| `/fatfish-psych` | GET | — | 状态快照 + 四档列表 |
-| `/fatfish-psych` | POST | `{action:'roll'}` | 手动掷一次（仍要资格与冷却） |
-| | | `{action:'force', state:'manic'}` | 主人强制（绕过概率与冷却） |
-| | | `{action:'clear'}` | 结束当前状态 |
-| | | `{action:'settings', injectPrompt:true}` | 开关提示词注入 |
+面板（右侧栏「精神科」、标题栏按钮、设置页各一个入口）：当前身体状态、六档进度条、结算 / 结束 / 刷新、注入预览。
 
-工具 `fatfish_psych`：`status` / `roll` / `force` / `clear` / `list` / `settings`。
+**点开每一档**可以展开两段内容：`intro`（这个状态是什么、常见表现）与 `care`（四条具体做法：先稳什么、日常怎么调、什么时候该就医）。展开只读，不改变任何判定；要强制进入用卡片右侧的「强制」小按钮（绕过条件与冷却，来源记为 owner）。
 
-## 6. 面板
+## 5. 边界
 
-- 头部：已触发/未触发、版本。
-- 未触发：资格进度条（天数/需求）、负荷与敏化、本周命中率、本周是否已掷、冷却。
-- 已触发：档名、行为提示、剩余天数、来源（自动/主人）。
-- 四档列表：点击 = 主人强制进入（确认后推送）。
-- 注入预览：`renderPsychText()` 的真实输出。
-- 按钮：掷一次（未满足资格/已在状态时禁用）、结束状态、刷新。
+- **只改语气**：拒绝、权限、不可逆动作的判定不读这段。
+- **标「示意」**：不是临床诊断，不生成症状叙述，不描述幻觉妄想。
+- **记忆与判定都在本地**：不联网、不调用模型。
+- **探测失败就降级**：没有 mood 也没有 endocrine 时 `probe.source='none'`，不结算，面板显示「无连接」。
 
-## 7. 已知限制
+## 6. 自检
 
-1. 概率是设计值，不是实证值——没有数据支持「连续高压一个月后出现躁狂样」的真实概率，2%–5% 是工程约定。
-2. 四档的激素偏移均为 C 级机制推断，没有 meta 分析支撑；文档与代码里一律标「示意」。
-3. 资格依赖 mood 的 60 分钟负性窗口，粒度粗；不装 mood 时只能手动 `force`。
-4. 不生成症状叙述、不做自我诊断、不参与拒绝/权限/不可逆动作判定。
+```
+node test/selfcheck.mjs
+```
 
-## 8. 安装与卸载
+42 项，覆盖：六档定义、needDays/holdDays 范围、13 天不触发 / 14 天触发、中途缓解清零、负荷/保护门槛、躁狂/创伤/焦虑或强迫/解离各自的触发条件、持续期自动结束、冷却、force/clear、进度 10/14、注入文本边界、假 ctx 下的路由/工具/服务、静态契约。
 
-```powershell
-plugin_manager install_bundle target=link:<本目录>\plugin
-# 卸载
+## 7. 安装与卸载
+
+```bash
+plugin_manager install_bundle target=link:<本仓库路径>/plugin
 plugin_manager remove_bundle target=dsh-fatfish-psych
-cmd /c rmdir "$env:USERPROFILE\.dsh\profiles\desktop\node_modules\dsh-fatfish-psych"
 ```
 
-顺序建议：先 `dsh-fatfish-endocrine`，再 `dsh-fatfish-mood`，最后本包。三者相互独立可单装，只是单装时能力退化（见 §1、§4）。
-
-## 9. 自检
-
-```powershell
-node plugin\test\selfcheck.mjs
-# SELF-CHECK PASS  pass=26 fail=0
-```
-
-覆盖：概率公式与封顶、资格四种边界、掷骰命中/未中、冷却拒绝、到期自动结束、手动触发绕过、未知档拒绝、100 周模拟命中率上界、提示词边界句、路由/工具注册、`probe()` 优先 mood、`force` 推 `rare:true`、`clear` 推 `none + rare:false`、无 endocrine 降级、注入段 order 921、快照字段齐全。
+装完刷新页面；改代码后 `set_plugin target=include:dsh-fatfish-psych` disable→enable 重载。

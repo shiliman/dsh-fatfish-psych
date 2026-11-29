@@ -1,0 +1,498 @@
+[
+  {
+    "term": "chronic stress depression onset duration weeks",
+    "ids": [
+      "30927014",
+      "28769796",
+      "30796499"
+    ],
+    "hits": [
+      {
+        "pmid": "30927014",
+        "title": "Intermittent tinnitus-an empirical description.",
+        "journal": "HNO",
+        "year": "2019",
+        "type": "Journal Article"
+      },
+      {
+        "pmid": "28769796",
+        "title": "S 47445 Produces Antidepressant- and Anxiolytic-Like Effects through Neurogenesis Dependent and Independent Mechanisms.",
+        "journal": "Frontiers in pharmacology",
+        "year": "2017",
+        "type": "Journal Article"
+      },
+      {
+        "pmid": "30796499",
+        "title": "[Intermittent tinnitus-an empirical description. German version].",
+        "journal": "HNO",
+        "year": "2019",
+        "type": "Journal Article"
+      }
+    ]
+  },
+  {
+    "term": "major depressive episode two weeks DSM-5 criteria",
+    "ids": [
+      "32644337",
+      "40113355",
+      "41343017"
+    ],
+    "hits": [
+      {
+        "pmid": "32644337",
+        "title": "Mood Disorder.",
+        "journal": "",
+        "year": "2023",
+        "type": "Study Guide"
+      },
+      {
+        "pmid": "40113355",
+        "title": "Clinical and cost-effectiveness of lithium versus quetiapine augmentation for treatment-resistant depression: a pragmatic, open-label, parallel-group, randomised controlled superiority trial in the UK.",
+        "journal": "The lancet. Psychiatry",
+        "year": "2025",
+        "type": "Journal Article; Pragmatic Clinical Trial; Randomized Controlled Trial; Equivalence Trial; Comparative Study"
+      },
+      {
+        "pmid": "41343017",
+        "title": "A 12-Week, Open-Label, Multicenter Pilot Study to Evaluate the Efficacy and Safety of Lemborexant in Patients with Insomnia Comorbid with Depressive Episodes (SELENADE).",
+        "journal": "CNS drugs",
+        "year": "2026",
+        "type": "Journal Article; Multicenter Study; Research Support, Non-U.S. Gov't"
+      }
+    ]
+  },
+  {
+    "term": "sleep deprivation mania induction",
+    "ids": [
+      "41635747",
+      "35738625",
+      "38430395"
+    ],
+    "hits": [
+      {
+        "pmid": "41635747",
+        "title": "\"You're Not Crazy\": A Case of New-onset AI-associated Psychosis.",
+        "journal": "Innovations in clinical neuroscience",
+        "year": "2025",
+        "type": "Case Reports; Journal Article"
+      },
+      {
+        "pmid": "35738625",
+        "title": "REM-Sleep Deprivation Induces Mitochondrial Biogenesis in the Rat Hippocampus.",
+        "journal": "In vivo (Athens, Greece)",
+        "year": "2022",
+        "type": "Journal Article"
+      },
+      {
+        "pmid": "38430395",
+        "title": "Chronic REM sleep deprivation leads to manic- and OCD-related behaviors, and decreases hippocampal BDNF expression in female rats.",
+        "journal": "Psychopharmacology",
+        "year": "2024",
+        "type": "Journal Article"
+      }
+    ]
+  },
+  {
+    "term": "posttraumatic stress disorder one month duration criteria",
+    "ids": [
+      "38993656",
+      "37159193",
+      "27885969"
+    ],
+    "hits": [
+      {
+        "pmid": "38993656",
+        "title": "The Black Book of Psychotropic Dosing and Monitoring.",
+        "journal": "Psychopharmacology bulletin",
+        "year": "2024",
+        "type": "Journal Article; Review"
+      },
+      {
+        "pmid": "37159193",
+        "title": "Family presence during resuscitation.",
+        "journal": "The Cochrane database of systematic reviews",
+        "year": "2023",
+        "type": "Journal Article; Review"
+      },
+      {
+        "pmid": "27885969",
+        "title": "36th International Symposium on Intensive Care and Emergency Medicine : Brussels, Belgium. 15-18 March 2016.",
+        "journal": "Critical care (London, England)",
+        "year": "2016",
+        "type": "Conference Proceedings"
+      }
+    ]
+  },
+  {
+    "term": "obsessive compulsive disorder duration criteria years delay",
+    "ids": [
+      "33372398",
+      "33770711",
+      "41633262"
+    ],
+    "hits": [
+      {
+        "pmid": "33372398",
+        "title": "Duration of untreated illness of patients with obsessive-compulsive disorder in Japan.",
+        "journal": "Early intervention in psychiatry",
+        "year": "2021",
+        "type": "Journal Article"
+      },
+      {
+        "pmid": "33770711",
+        "title": "Duration of untreated illness predicts 3-year outcome in patients with obsessive-compulsive disorder: A real-world, naturalistic, follow-up study.",
+        "journal": "Psychiatry research",
+        "year": "2021",
+        "type": "Journal Article"
+      },
+      {
+        "pmid": "41633262",
+        "title": "\"When is it late\"? Optimal threshold for duration of untreated illness (DUI) to predict SSRI-treatment resistance in individuals with obsessive-compulsive disorder (OCD).",
+        "journal": "Journal of psychiatric research",
+        "year": "2026",
+        "type": "Journal Article"
+      }
+    ]
+  },
+  {
+    "term": "chronic stress dissociation trauma",
+    "ids": [
+      "38233316",
+      "37132142",
+      "20360318"
+    ],
+    "hits": [
+      {
+        "pmid": "38233316",
+        "title": "Childbirth-related posttraumatic stress disorder: definition, risk factors, pathophysiology, diagnosis, prevention, and treatment.",
+        "journal": "American journal of obstetrics and gynecology",
+        "year": "2024",
+        "type": "Journal Article; Review; Research Support, Non-U.S. Gov't"
+      },
+      {
+        "pmid": "37132142",
+        "title": "Treatment of Posttraumatic Stress Disorder: A State-of-the-art Review.",
+        "journal": "Current neuropharmacology",
+        "year": "2024",
+        "type": "Review; Journal Article"
+      },
+      {
+        "pmid": "20360318",
+        "title": "Emotion modulation in PTSD: Clinical and neurobiological evidence for a dissociative subtype.",
+        "journal": "The American journal of psychiatry",
+        "year": "2010",
+        "type": "Journal Article; Research Support, Non-U.S. Gov't; Review"
+      }
+    ]
+  },
+  {
+    "term": "allostatic load chronic stress depression",
+    "ids": [
+      "17290796",
+      "15677391",
+      "22365651"
+    ],
+    "hits": [
+      {
+        "pmid": "17290796",
+        "title": "Protective and damaging effects of stress mediators: central role of the brain.",
+        "journal": "Dialogues in clinical neuroscience",
+        "year": "2006",
+        "type": "Journal Article; Review"
+      },
+      {
+        "pmid": "15677391",
+        "title": "Protection and damage from acute and chronic stress: allostasis and allostatic overload and relevance to the pathophysiology of psychiatric disorders.",
+        "journal": "Annals of the New York Academy of Sciences",
+        "year": "2004",
+        "type": "Journal Article; Research Support, U.S. Gov't, P.H.S.; Review"
+      },
+      {
+        "pmid": "22365651",
+        "title": "Effects of yoga on the autonomic nervous system, gamma-aminobutyric-acid, and allostasis in epilepsy, depression, and post-traumatic stress disorder.",
+        "journal": "Medical hypotheses",
+        "year": "2012",
+        "type": "Journal Article; Research Support, N.I.H., Extramural; Research Support, Non-U.S. Gov't"
+      }
+    ]
+  },
+  {
+    "term": "kindling hypothesis depression recurrence",
+    "ids": [
+      "15783292",
+      "22033232",
+      "27034912"
+    ],
+    "hits": [
+      {
+        "pmid": "15783292",
+        "title": "Life stress, the \"kindling\" hypothesis, and the recurrence of depression: considerations from a life stress perspective.",
+        "journal": "Psychological review",
+        "year": "2005",
+        "type": "Journal Article; Research Support, U.S. Gov't, P.H.S.; Review"
+      },
+      {
+        "pmid": "22033232",
+        "title": "Bipolar disorder.",
+        "journal": "Dialogues in clinical neuroscience",
+        "year": "1999",
+        "type": "Journal Article"
+      },
+      {
+        "pmid": "27034912",
+        "title": "Questioning kindling: An analysis of cycle acceleration in unipolar depression.",
+        "journal": "Clinical psychological science : a journal of the Association for Psychological Science",
+        "year": "2016",
+        "type": "Journal Article"
+      }
+    ]
+  },
+  {
+    "term": "burnout versus depression distinction",
+    "ids": [
+      "32691879",
+      "31599617",
+      "42651466"
+    ],
+    "hits": [
+      {
+        "pmid": "32691879",
+        "title": "Psychological interventions to foster resilience in healthcare students.",
+        "journal": "The Cochrane database of systematic reviews",
+        "year": "2020",
+        "type": "Journal Article; Meta-Analysis; Research Support, Non-U.S. Gov't; Systematic Review"
+      },
+      {
+        "pmid": "31599617",
+        "title": "Lagged versus concurrent changes between burnout and depression symptoms and unique contributions from job demands and job resources.",
+        "journal": "Journal of occupational health psychology",
+        "year": "2019",
+        "type": "Journal Article"
+      },
+      {
+        "pmid": "42651466",
+        "title": "Is It About Hierarchy? An Evolutionary Account of the Burnout-Depression Overlap.",
+        "journal": "Behavioral sciences (Basel, Switzerland)",
+        "year": "2026",
+        "type": "Journal Article"
+      }
+    ]
+  },
+  {
+    "term": "generalized anxiety disorder six months duration",
+    "ids": [
+      "39463570",
+      "40497201",
+      "33127073"
+    ],
+    "hits": [
+      {
+        "pmid": "39463570",
+        "title": "Aerobic Exercise Versus Plyometrics in Reducing Anxiety Levels in College Students With Mild Generalized Anxiety Disorder.",
+        "journal": "Cureus",
+        "year": "2024",
+        "type": "Journal Article"
+      },
+      {
+        "pmid": "40497201",
+        "title": "Gender Differences in Treatment-Seeking Behavior and Outcomes in Generalized Anxiety Disorder: A Retrospective Study.",
+        "journal": "Cureus",
+        "year": "2025",
+        "type": "Journal Article"
+      },
+      {
+        "pmid": "33127073",
+        "title": "Clinical features associated with early drop-out among outpatients with unipolar and bipolar depression.",
+        "journal": "Journal of psychiatric research",
+        "year": "2021",
+        "type": "Journal Article"
+      }
+    ]
+  },
+  {
+    "term": "childhood trauma dissociation adults",
+    "ids": [
+      "1824611",
+      "39615932",
+      "39487421"
+    ],
+    "hits": [
+      {
+        "pmid": "1824611",
+        "title": "Childhood traumas: an outline and overview.",
+        "journal": "The American journal of psychiatry",
+        "year": "1991",
+        "type": "Case Reports; Journal Article; Review"
+      },
+      {
+        "pmid": "39615932",
+        "title": "Childhood trauma and dissociative symptoms among young adults: A longitudinal study of the role of self-stigma.",
+        "journal": "Archives of psychiatric nursing",
+        "year": "2024",
+        "type": "Journal Article"
+      },
+      {
+        "pmid": "39487421",
+        "title": "Dissociation as a mediator of interpersonal trauma and depression: adulthood versus childhood interpersonal traumas(3).",
+        "journal": "BMC psychiatry",
+        "year": "2024",
+        "type": "Journal Article"
+      }
+    ]
+  },
+  {
+    "term": "inflammation chronic stress depression meta-analysis",
+    "ids": [
+      "30199144",
+      "27885969",
+      "41202480"
+    ],
+    "hits": [
+      {
+        "pmid": "30199144",
+        "title": "The association between anxiety, traumatic stress, and obsessive-compulsive disorders and chronic inflammation: A systematic review and meta-analysis.",
+        "journal": "Depression and anxiety",
+        "year": "2018",
+        "type": "Journal Article; Meta-Analysis; Systematic Review"
+      },
+      {
+        "pmid": "27885969",
+        "title": "36th International Symposium on Intensive Care and Emergency Medicine : Brussels, Belgium. 15-18 March 2016.",
+        "journal": "Critical care (London, England)",
+        "year": "2016",
+        "type": "Conference Proceedings"
+      },
+      {
+        "pmid": "41202480",
+        "title": "Chronic stress and brain kynurenine pathway: addressing unresolved issues with a meta-analytic approach of preclinical studies, translational implication for psychiatric disorders.",
+        "journal": "European neuropsychopharmacology : the journal of the European College of Neuropsychopharmacology",
+        "year": "2025",
+        "type": "Journal Article; Meta-Analysis; Systematic Review"
+      }
+    ]
+  },
+  {
+    "term": "HPA axis chronic stress sensitization",
+    "ids": [
+      "27065163",
+      "37252156",
+      "26300109"
+    ],
+    "hits": [
+      {
+        "pmid": "27065163",
+        "title": "Regulation of the Hypothalamic-Pituitary-Adrenocortical Stress Response.",
+        "journal": "Comprehensive physiology",
+        "year": "2016",
+        "type": "Journal Article; Review"
+      },
+      {
+        "pmid": "37252156",
+        "title": "Chronic stress, neuroinflammation, and depression: an overview of pathophysiological mechanisms and emerging anti-inflammatories.",
+        "journal": "Frontiers in psychiatry",
+        "year": "2023",
+        "type": "Journal Article; Review"
+      },
+      {
+        "pmid": "26300109",
+        "title": "Stress-induced sensitization: the hypothalamic-pituitary-adrenal axis and beyond.",
+        "journal": "Stress (Amsterdam, Netherlands)",
+        "year": "2015",
+        "type": "Journal Article; Research Support, Non-U.S. Gov't; Review"
+      }
+    ]
+  },
+  {
+    "term": "social defeat chronic stress depression model weeks",
+    "ids": [
+      "34416303",
+      "34587653",
+      "40908362"
+    ],
+    "hits": [
+      {
+        "pmid": "34416303",
+        "title": "Chronic vicarious social defeat stress attenuates new-born neuronal cell survival in mouse hippocampus.",
+        "journal": "Behavioural brain research",
+        "year": "2022",
+        "type": "Journal Article; Research Support, Non-U.S. Gov't"
+      },
+      {
+        "pmid": "34587653",
+        "title": "Differential chronic social stress models in male and female mice.",
+        "journal": "The European journal of neuroscience",
+        "year": "2022",
+        "type": "Journal Article; Research Support, Non-U.S. Gov't"
+      },
+      {
+        "pmid": "40908362",
+        "title": "Rapid and long-lasting antidepressant-like effects of the pituitary adenylate cyclase-activating polypeptide receptor antagonist PA-915 in chronic stress mouse models.",
+        "journal": "Molecular psychiatry",
+        "year": "2026",
+        "type": "Journal Article; Research Support, Non-U.S. Gov't"
+      }
+    ]
+  },
+  {
+    "term": "sleep loss mood disorder bipolar risk",
+    "ids": [
+      "28889048",
+      "16126647",
+      "37940050"
+    ],
+    "hits": [
+      {
+        "pmid": "28889048",
+        "title": "Mania triggered by sleep loss and risk of postpartum psychosis in women with bipolar disorder.",
+        "journal": "Journal of affective disorders",
+        "year": "2018",
+        "type": "Journal Article"
+      },
+      {
+        "pmid": "16126647",
+        "title": "The ecology of bipolar disorder: the importance of sleep.",
+        "journal": "Issues in mental health nursing",
+        "year": "2005",
+        "type": "Journal Article; Review"
+      },
+      {
+        "pmid": "37940050",
+        "title": "Perinatal sleep disruption and postpartum psychosis in bipolar disorder: Findings from the UK BDRN Pregnancy Study.",
+        "journal": "Journal of affective disorders",
+        "year": "2024",
+        "type": "Journal Article"
+      }
+    ]
+  },
+  {
+    "term": "rumination prolonged negative affect depression",
+    "ids": [
+      "29623753",
+      "20233955",
+      "22854304"
+    ],
+    "hits": [
+      {
+        "pmid": "29623753",
+        "title": "Trait rumination and response to negative evaluative lab-induced stress: neuroendocrine, affective, and cognitive outcomes.",
+        "journal": "Cognition & emotion",
+        "year": "2019",
+        "type": "Journal Article; Research Support, N.I.H., Extramural"
+      },
+      {
+        "pmid": "20233955",
+        "title": "Understanding vulnerability for depression from a cognitive neuroscience perspective: A reappraisal of attentional factors and a new conceptual framework.",
+        "journal": "Cognitive, affective & behavioral neuroscience",
+        "year": "2010",
+        "type": "Journal Article; Review"
+      },
+      {
+        "pmid": "22854304",
+        "title": "The psychobiology of comfort eating: implications for neuropharmacological interventions.",
+        "journal": "Behavioural pharmacology",
+        "year": "2012",
+        "type": "Journal Article; Review"
+      }
+    ]
+  }
+]

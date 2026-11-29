@@ -1,7 +1,7 @@
 {
   "name": "dsh-fatfish-psych",
-  "version": "0.1.0",
-  "description": "肥鱼精神科 DLC：极低概率触发的稀有精神状态下，只改语气、不改规则（与 fatfish-mood / fatfish-endocrine 配合）",
+  "version": "0.2.0",
+  "description": "肥鱼精神科（长期负面情绪累积后的状态提示，只改语气）",
   "type": "module",
   "main": "index.js",
   "exports": {
