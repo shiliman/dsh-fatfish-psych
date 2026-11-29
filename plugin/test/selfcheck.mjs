@@ -131,7 +131,7 @@ ok('工具 force 生效', await (async () => { const r = await toolList[0].execu
 // ── 10. 静态契约 ──────────────────────────────────────────
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
 const client = readFileSync(join(ROOT, 'client.js'), 'utf8')
-ok('package name 正确', pkg.name === 'dsh-fatfish-multi' ? false : pkg.name === 'dsh-fatfish-psych')
+ok('package name 正确', pkg.name === 'dsh-fatfish-psych')
 ok('package 有 bundle patch', Boolean(pkg.dsh && pkg.dsh.bundle && pkg.dsh.bundle.patch))
 ok('package files 含 index.js 与 client.js', (pkg.files || []).includes('index.js') && (pkg.files || []).includes('client.js'))
 ok('client.js 有 __ModuleLoader__ 且 id 正确', client.includes('__ModuleLoader__.load') && client.includes("id: 'dsh-fatfish-psych'"))
