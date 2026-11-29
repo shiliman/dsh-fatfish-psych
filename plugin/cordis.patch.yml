@@ -1,0 +1,8 @@
+# dsh-fatfish-psych bundle 补丁：往 cordis.patch.yml 里插一条 insert 即可。
+- insert:
+    - id: fatfish-psych
+      name: dsh-fatfish-psych
+      config:
+        injectPrompt: false
+        tickSeconds: 60
+        weeklyChance: 0.02

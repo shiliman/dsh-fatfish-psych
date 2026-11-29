@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>肥鱼精神科 · 预览</title>
+<style>
+__CSS__
+html,body{margin:0;background:#0a0f18;font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+body{display:flex;justify-content:center;padding:12px}
+.pane{width:420px;background:var(--dsw-alias-bg-base,#0f1726);border:1px solid var(--dsw-alias-border-l1,#2b394c);border-radius:12px;overflow:hidden;box-sizing:border-box}
+</style>
+</head>
+<body>
+<div class="pane"><div class="ffp-root" id="root"></div></div>
+<script>
+var DATA = __DATA__;
+var d = DATA;
+var root = document.getElementById('root');
+
+function el(tag, cls, text) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+function row(a, b) {
+  var r = el('div', 'ffp-row');
+  r.appendChild(el('span', null, a));
+  r.appendChild(el('span', null, b));
+  return r;
+}
+function pct(p) { return Math.round((Number(p) || 0) * 1000) / 10 + '%'; }
+
+var head = el('div', 'ffp-head');
+head.appendChild(el('h3', 'ffp-title', '肥鱼精神科'));
+head.appendChild(el('span', 'ffp-sub', 'v' + d.version));
+root.appendChild(head);
+
+root.appendChild(el('div', 'ffp-note', '稀有状态，每周最多掷一次：' + d.chanceRule + '。只改语气，不改规则。'));
+
+if (d.active) {
+  var box = el('div', 'ffp-box is-on');
+  box.appendChild(el('div', 'ffp-state', d.active.label));
+  box.appendChild(el('div', 'ffp-hint', d.active.hint || ''));
+  box.appendChild(row('剩余', '约 ' + d.active.daysLeft + ' 天'));
+  box.appendChild(row('来源', d.active.source === 'owner' ? '主人强制' : '自动触发'));
+  root.appendChild(box);
+} else {
+  var b2 = el('div', 'ffp-box');
+  b2.appendChild(el('div', 'ffp-hint', '当前没有触发。'));
+  b2.appendChild(row('资格（最近 7 天达标的负性日）', d.eligible.days + '/' + d.eligible.needDays + ' 天'));
+  var bar = el('div', 'ffp-bar');
+  var fill = el('i');
+  fill.style.width = Math.min(100, Math.round((d.eligible.days / d.eligible.needDays) * 100)) + '%';
+  bar.appendChild(fill);
+  b2.appendChild(bar);
+  b2.appendChild(row('负荷 / 敏化（门槛 ' + d.thresholds.load + ' / ' + d.thresholds.sensitization + '）', Math.round(d.eligible.load) + ' / ' + Math.round(d.eligible.sensitization)));
+  b2.appendChild(row('本周命中率', pct(d.chance.p) + (d.chance.weeks ? '（连续 ' + d.chance.weeks + ' 周）' : '')));
+  b2.appendChild(row('本周已掷', d.rolled.week ? d.rolled.week + ' · ' + (d.rolled.hit ? '命中' : '未中') + ' · ' + pct(d.rolled.p) : '还没'));
+  b2.appendChild(row('冷却（全局 / 同档）', (d.cooldown.global || 0) + ' 天 / 21 天'));
+  root.appendChild(b2);
+}
+
+root.appendChild(el('div', 'ffp-h2', '四档（点击 = 主人强制进入，绕过概率与冷却）'));
+var list = el('div', 'ffp-list');
+d.states.forEach(function (x) {
+  var item = el('button', 'ffp-item' + (d.active && d.active.id === x.id ? ' is-on' : ''));
+  item.type = 'button';
+  item.appendChild(el('b', null, x.label));
+  item.appendChild(el('small', null, '持续约 ' + x.days + ' 天 · ' + x.hint));
+  list.appendChild(item);
+});
+root.appendChild(list);
+
+var btns = el('div');
+btns.style.display = 'flex';
+btns.style.gap = '6px';
+var b1 = el('button', 'ffp-btn', '掷一次');
+b1.type = 'button';
+b1.disabled = Boolean(d.active) || !d.eligible.ok;
+var b2b = el('button', 'ffp-btn', '结束状态');
+b2b.type = 'button';
+b2b.disabled = !d.active;
+var b3 = el('button', 'ffp-btn', '刷新');
+b3.type = 'button';
+btns.appendChild(b1); btns.appendChild(b2b); btns.appendChild(b3);
+root.appendChild(btns);
+
+var prev = el('div', 'ffp-preview');
+var ph = el('div', 'ffp-preview-head');
+ph.appendChild(el('span', null, '会注入的语气段（预览）'));
+ph.appendChild(el('span', null, '只读'));
+prev.appendChild(ph);
+var pre = el('pre', null, d.preview || '（无状态时不注入）');
+prev.appendChild(pre);
+root.appendChild(prev);
+
+root.appendChild(el('div', 'ffp-note', '状态只影响语气与风格；拒绝、权限、不可逆动作的判定不读取它。'));
+</script>
+</body>
+</html>

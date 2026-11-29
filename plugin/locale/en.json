@@ -1,0 +1,18 @@
+{
+  "name": "Fatfish Psychiatry",
+  "tab": "Psychiatry",
+  "hint": "Rare states at a very low chance. Voice only, never rules.",
+  "status": "Current state",
+  "none": "none",
+  "eligible": "Eligibility",
+  "chance": "Weekly chance",
+  "rolled": "Rolled this week",
+  "cooldown": "Cooldown",
+  "history": "Recent",
+  "force": "Force (owner)",
+  "clear": "End state",
+  "refresh": "Refresh",
+  "settings": "Fatfish Psychiatry",
+  "injectPrompt": "Write the state into the prompt (voice only)",
+  "note": "The state only affects tone and style. It never takes part in refusal, permission, or irreversible-action decisions."
+}
